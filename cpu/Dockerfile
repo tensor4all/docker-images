@@ -32,18 +32,19 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # Intel oneAPI MKL (versioned prefix /opt/intel/oneapi/mkl/2026.2; compiler/OpenMP
 # runtime under /opt/intel/oneapi/compiler/2026.2; do not use .../latest)
+ARG ONEAPI_SERIES=2026.2
 ARG MKL_VERSION=2026.2.2-7
+ARG ONEAPI_OPENMP_SERIES=2026.2
 ARG ONEAPI_OPENMP_VERSION=2026.2.1-990
-RUN mkl_series="${MKL_VERSION%.*}" \
-    && wget -qO- https://apt.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB \
+RUN wget -qO- https://apt.repos.intel.com/intel-gpg-keys/GPG-PUB-KEY-INTEL-SW-PRODUCTS.PUB \
       | gpg --dearmor > /usr/share/keyrings/intel-oneapi.gpg \
     && echo 'deb [signed-by=/usr/share/keyrings/intel-oneapi.gpg] https://apt.repos.intel.com/oneapi all main' \
       > /etc/apt/sources.list.d/intel-oneapi.list \
     && apt-get update && apt-get install -y --no-install-recommends \
-      "intel-oneapi-mkl-devel-${mkl_series}=${MKL_VERSION}" \
-      "intel-oneapi-mkl-core-${mkl_series}=${MKL_VERSION}" \
-      "intel-oneapi-mkl-core-devel-${mkl_series}=${MKL_VERSION}" \
-      "intel-oneapi-openmp-${mkl_series}=${ONEAPI_OPENMP_VERSION}" \
+      "intel-oneapi-mkl-devel-${ONEAPI_SERIES}=${MKL_VERSION}" \
+      "intel-oneapi-mkl-core-${ONEAPI_SERIES}=${MKL_VERSION}" \
+      "intel-oneapi-mkl-core-devel-${ONEAPI_SERIES}=${MKL_VERSION}" \
+      "intel-oneapi-openmp-${ONEAPI_OPENMP_SERIES}=${ONEAPI_OPENMP_VERSION}" \
     && rm -rf /var/lib/apt/lists/*
 
 # AMD AOCL 6.0.0 (versioned prefix /opt/AMD/aocl/6.0.0/gcc/MT; LP64 libs in .../lib_LP64)
