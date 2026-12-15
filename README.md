@@ -18,9 +18,9 @@ Container images used across `tensor4all` projects (Dockerfiles, build provenanc
 
 Repository: `shinaoka/tenferro-bench-cpu` (dated tags `cpu-YYYYMMDD`; no separate `-julia` tag).
 
-| Tag | Digest | Julia | Source revision | Notes |
-| --- | --- | --- | --- | --- |
-| _(none yet)_ | | | | First image from `cpu/Dockerfile` pending build and push |
+| Tag | Digest | Julia | Build date | Source revision | Notes |
+| --- | --- | --- | --- | --- | --- |
+| `cpu-20261215` | `sha256:49ae13ac96ee130891d455d594ab7178a43fe897de55dbe2122c31335a88fb73` | `1.13.5` | `2026-12-15` | `969cf88796ad3dd30e6ca35ddf5bcd86f4cffc7e` | First image from `cpu/Dockerfile` (rustc/cargo `1.100.1`; SLSA `provenance=max`) |
 
 > **Historical note:** `shinaoka/tenferro-bench-cpu:cpu-20261120-julia`
 > (`sha256:14e6b8b99973d583518fbb96952a9486815c3fd90919c5e9dd35428734b03dfb`)
