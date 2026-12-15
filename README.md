@@ -6,13 +6,15 @@ Container images used across `tensor4all` projects (Dockerfiles, build provenanc
 
 `cpu/Dockerfile` defines the generic CPU benchmark image for `tensor4all` repositories (`linux/amd64`):
 
-- **Base**: `ubuntu:24.04`
-- **Rust**: `rustup` stable (`--profile minimal`, `cargo` and `rustc` on `PATH`)
+- **Base**: `ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391` (`build-essential` `12.10ubuntu1`, `gcc-13`/`g++-13` `13.3.0-6ubuntu2~24.04.2`, `libopenblas-dev` `0.3.26+ds-1ubuntu0.1`, `liblapack-dev` `3.12.0-3build1.1`, `libomp-18-dev` `1:18.1.3-1ubuntu1`)
+- **Rust**: `1.100.1` (pinned via `ARG RUST_VERSION`, installed with `rustup --profile minimal`, `cargo` and `rustc` on `PATH`)
 - **Julia**: `1.13.5` (pinned via `ARG JULIA_VERSION` and `ARG JULIA_SHA256`, downloaded from the official release tarball and verified with `sha256sum` before unpacking)
   - No Julia packages are baked into the image; each benchmark repository instantiates its own committed `Manifest.toml`.
   - `JULIA_DEPOT_PATH=/opt/julia-depot:` places `/opt/julia-depot` first so container runs can mount a host cache volume over `/opt/julia-depot` (`-v <cache>:/opt/julia-depot`) while keeping Julia's bundled stdlib depot (`/opt/julia/share/julia`) available without falling back to `~/.julia`.
-- **Linear algebra & Python reference arms**: OpenBLAS, Intel oneAPI MKL, AMD AOCL 6.0.0, Python 3 + `venv`, NumPy, SciPy, PyTorch CPU, JAX CPU.
+- **Linear algebra & Python reference arms**: OpenBLAS (`0.3.26+ds-1ubuntu0.1`), Intel oneAPI MKL (`2026.2.2-7`, OpenMP `2026.2.1-990`), AMD AOCL `6.0.0`, Python 3 + `venv`, NumPy `2.5.5`, SciPy `1.18.1`, PyTorch CPU `2.15.0+cpu`, JAX CPU `0.12.1` (`jaxlib` `0.12.1`).
 - **Runtime conventions**: source repositories are mounted at `/work` (not baked in). Default command is `CMD ["/bin/bash"]` (no `ENTRYPOINT`), so `docker run <image> bash -lc '...'` works directly.
+
+**Selecting a BLAS vendor (OpenBLAS vs MKL vs AOCL):** The image intentionally sets no container-wide `LD_LIBRARY_PATH`, `MKLROOT`, or `AOCL_ROOT` so each benchmark arm and Python wheel keeps its own BLAS/OpenMP runtime isolated. OpenBLAS is resolved directly from the system `ld.so.cache` with no extra environment variables. For Intel oneAPI MKL, link against `/opt/intel/oneapi/mkl/2026.2` with `-Wl,--disable-new-dtags,-rpath,/opt/intel/oneapi/mkl/2026.2/lib:/opt/intel/oneapi/compiler/2026.2/lib` or run that arm with `MKLROOT=/opt/intel/oneapi/mkl/2026.2 LD_LIBRARY_PATH=/opt/intel/oneapi/mkl/2026.2/lib:/opt/intel/oneapi/compiler/2026.2/lib <cmd>` (avoid `/opt/intel/oneapi/mkl/latest`). For AMD AOCL, use the versioned prefix `/opt/AMD/aocl/6.0.0/gcc/MT` and its LP64 library directory `/opt/AMD/aocl/6.0.0/gcc/MT/lib_LP64` (not the `lib` fallback symlink) via `-Wl,--disable-new-dtags,-rpath,/opt/AMD/aocl/6.0.0/gcc/MT/lib_LP64` or `AOCL_ROOT=/opt/AMD/aocl/6.0.0/gcc/MT LD_LIBRARY_PATH=/opt/AMD/aocl/6.0.0/gcc/MT/lib_LP64 <cmd>`.
 
 ### Published tags and digests
 
