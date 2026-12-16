@@ -24,11 +24,9 @@ Repository: `shinaoka/tenferro-bench-cpu` (dated tags `cpu-YYYYMMDD`; no separat
 | --- | --- | --- | --- | --- | --- |
 | `cpu-20261215` | `sha256:49ae13ac96ee130891d455d594ab7178a43fe897de55dbe2122c31335a88fb73` | `1.13.5` | `2026-12-15` | `969cf88796ad3dd30e6ca35ddf5bcd86f4cffc7e` | First image from `cpu/Dockerfile` (rustc/cargo `1.100.1`; SLSA `provenance=max`) |
 
-> **Historical note:** `shinaoka/tenferro-bench-cpu:cpu-20261120-julia`
-> (`sha256:14e6b8b99973d583518fbb96952a9486815c3fd90919c5e9dd35428734b03dfb`)
-> was built separately before this repository existed and predates `cpu/Dockerfile`.
-> Going forward, Julia is included in the single `cpu/Dockerfile` recipe and no
-> separate `-julia` variant is published.
+For new runs, use `shinaoka/tenferro-bench-cpu:cpu-20261215@sha256:49ae13ac96ee130891d455d594ab7178a43fe897de55dbe2122c31335a88fb73` (Julia `1.13.5`).
+The legacy image predates `cpu/Dockerfile` and has no build record in this
+repository. Preserve its original tag and digest in historical run records.
 
 ### Building and pushing
 
