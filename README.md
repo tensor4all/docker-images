@@ -54,7 +54,7 @@ docker buildx build \
 ```
 
 After pushing, pull the image back **by digest**, verify the smoke check, and
-record the tag, digest, Julia version, and source revision in the table above:
+record the tag, digest, Julia version, build date, source revision, and notes in the table above:
 
 ```bash
 docker pull "shinaoka/tenferro-bench-cpu@<digest>"
